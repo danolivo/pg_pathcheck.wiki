@@ -16,7 +16,7 @@ Each row is one complete `make -k check-world` pass against freshly-cloned Postg
 
 | Date | Extra CFLAGS | Analysis |
 |------|--------------|----------|
-| 2026-04-17 | cassert only | [[Analysis-2026-04-17]] |
+| 2026-04-17 | cassert only | [[2026%E2%80%9004%E2%80%9017%E2%80%90report%E2%80%90analysis]] |
 | 2026-04-17 | + `WRITE_READ_PARSE_PLAN_TREES`, `COPY_PARSE_PLAN_TREES`, `REALLOCATE_BITMAPSETS`, `DISABLE_LEADER_PARTICIPATION` | [[Comparison-2026-04-17]] |
 | 2026-04-18 | PG master 2026-04-17 + stress CFLAGS |[[Classification-of-pg_pathcheck-findings-in-regression.diffs]] |
 
