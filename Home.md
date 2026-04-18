@@ -14,10 +14,11 @@ This wiki collects raw findings from `make -k check-world` runs and written anal
 
 Each row is one complete `make -k check-world` pass against freshly-cloned PostgreSQL master with pg_pathcheck loaded via `shared_preload_libraries` (injected through `TEMP_CONFIG`). **Raw report** is the deduplicated output of `scripts/gather-warnings.sh`. **Analysis** is human commentary on the patterns.
 
-| Date | Extra CFLAGS | Raw report | Analysis |
-|------|--------------|------------|----------|
-| 2026-04-17 | cassert only | [[Report-2026-04-17]] | [[Analysis-2026-04-17]] |
-| 2026-04-17 | + `WRITE_READ_PARSE_PLAN_TREES`, `COPY_PARSE_PLAN_TREES`, `REALLOCATE_BITMAPSETS`, `DISABLE_LEADER_PARTICIPATION` | [[Report-2026-04-17a]] | [[Comparison-2026-04-17]] |
+| Date | Extra CFLAGS | Analysis |
+|------|--------------|----------|
+| 2026-04-17 | cassert only | [[Analysis-2026-04-17]] |
+| 2026-04-17 | + `WRITE_READ_PARSE_PLAN_TREES`, `COPY_PARSE_PLAN_TREES`, `REALLOCATE_BITMAPSETS`, `DISABLE_LEADER_PARTICIPATION` | [[Comparison-2026-04-17]] |
+| 2026-04-18 | PG master 2026-04-17 + stress CFLAGS |[[Classification-of-pg_pathcheck-findings-in-regression.diffs]] |
 
 ## How a report is produced
 
