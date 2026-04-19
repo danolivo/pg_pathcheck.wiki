@@ -1,3 +1,39 @@
+# Pattern A
+
+```sql
+
+DROP TYPE IF EXISTS insenum CASCADE;
+CREATE TYPE insenum AS enum ('L1', 'L2');
+
+-- No pg_pathcheck warning
+EXPLAIN
+SELECT enumlabel,
+  CASE WHEN enumsortorder > 20 THEN null ELSE enumsortorder END
+FROM pg_enum
+WHERE enumtypid = 'insenum'::regtype
+ORDER BY enumsortorder;
+
+-- pg_pathcheck warning
+EXPLAIN (COSTS OFF)
+SELECT enumlabel,
+  CASE WHEN enumsortorder > 20 THEN null ELSE enumsortorder END AS so
+FROM pg_enum
+WHERE enumtypid = 'insenum'::regtype
+ORDER BY enumsortorder;
+```
+
+Result
+
+```
+WARNING:  pg_pathcheck: invalid NodeTag T_SeqScan in pathlist, rel {pg_enum}
+DETAIL:  pathlist contents: [0] T_ProjectionPath; [1] T_SeqScan INVALID
+
+ Sort
+   Sort Key: enumsortorder
+   ->  Seq Scan on pg_enum
+         Filter: (enumtypid = '16590'::oid)
+```
+
 # Pattern C
 
 ```sql
