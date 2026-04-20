@@ -1,5 +1,3 @@
-# Classification of pg_pathcheck findings in `regression.diffs`
-
 Source: `src/test/regress/regression.diffs` from a `make check-world` run on PostgreSQL master with pg_pathcheck enabled via `TEMP_CONFIG`. The file contained **4488 pg_pathcheck warnings** in-line with regression test output. This document groups those warnings into structural patterns and links each pattern to a probable planner code path.
 
 > **Revision note (2026-04-20):** an earlier version of this page labelled 908 of the findings as "parent mismatch, empty DETAIL signature" (Pattern G). That was a parser artefact, not a real pattern: `grep -c "parent mismatch" regression.diffs` returns 0. Those 908 events are plain `invalid NodeTag` findings on the `cheapest_startup_path` singleton slot, which has no list to dump and therefore carries no DETAIL line. The pattern is real and interesting, but it is not the parent-mismatch variant. The text below has been rewritten accordingly.
